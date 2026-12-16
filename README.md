@@ -1,64 +1,56 @@
 # EchoChamber
 
-**An audio diary that listens back.**
+**A local-first ambient sound journal.**
 
-Record thoughts out loud (or type them). EchoChamber detects mood, tags themes, and reflects — a private, local-first companion for noticing patterns in how you talk to yourself.
+Capture the background texture of moments — room tone, rain on glass, distant traffic, café murmur — and tag them with how you felt. Later, search your life by mood instead of by date.
 
-## Why it exists
+## Why this exists
 
-Most journaling apps ask you to write. EchoChamber starts with voice. Speaking is faster and often more honest. Then it does something journals usually don't: it *listens back* with a short reflection and surfaces mood patterns over time.
+Most journals ask *what happened*. EchoChamber asks *what did the air feel like*.
 
-No account. No cloud. Everything stays in your browser (`localStorage`).
+Ambient audio is a powerful, underused memory cue. The specific quality of silence in a room, the hum of a particular street at dusk, the rain pattern against a window — these textures lock to emotional states more tightly than timestamps do. EchoChamber is built around that idea.
+
+- **Local-first** — audio never leaves the device. Stored in IndexedDB.
+- **No accounts** — open the app and start capturing.
+- **Affective tagging** — valence × arousal mood space with presets, not just emoji.
+- **Privacy by design** — no analytics, no cloud, no precise GPS required.
 
 ## Features
 
-- **Voice-first capture** — Web Speech API recording with a clean fallback to typing
-- **Mood detection** — keyword heuristics map to calm, anxious, hopeful, frustrated, grateful, reflective, energized, tired
-- **Instant reflection** — a short, non-clinical response tuned to the detected mood
-- **The Chamber** — a feed of past echoes with duration, relative time, and tags
-- **Insights** — mood landscape + recurring-tone patterns across entries
-- **Seed data** — three sample echoes so the chamber isn't empty on first load
-- **Dark, calm UI** — designed to feel like a quiet room, not a productivity dashboard
+- Record ambient audio (up to 90s) with live waveform
+- Tag with mood (Calm, Focused, Warm, Restless, Heavy, Tense, Neutral + free sliders)
+- Optional note, free-form tags, and place label
+- Search and filter by mood, note, tags, or place
+- Playback with visual feedback
+- Fully offline after first load
 
 ## Stack
 
-- React 19 + TypeScript
-- Vite 6
+- Vite + React 19 + TypeScript
+- Zustand + idb-keyval (IndexedDB)
 - Tailwind CSS v4
-- React Router 7
+- Web Audio API / MediaRecorder
 - Lucide icons
-- Local-only persistence
 
-## Quick start
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Open the URL Vite prints (usually `http://localhost:5173`). Grant microphone permission when prompted.
 
 ```bash
-npm run build   # production build
-npm run preview # preview production build
+npm run build   # production build → dist/
+npm run preview # preview the production build
 ```
 
-## How reflection works
+## Design notes
 
-1. Transcript is scored against mood keyword lists.
-2. Title is taken from the first sentence.
-3. Tags are matched from a fixed vocabulary (work, relationships, etc.).
-4. A reflection template is chosen from the mood bucket (deterministic hash so the same text always gets the same reflection).
-5. After enough entries, a pattern insight is generated from the dominant mood.
-
-This is intentionally lightweight — no external AI API — so the app works offline and stays private. Swap `src/lib/reflect.ts` for a real model later if you want.
-
-## Privacy
-
-- No network calls for core functionality
-- No analytics
-- Data lives in `localStorage` under `echochamber:*` keys
-- Clearing site data clears your chamber
+- Dark, atmospheric UI with subtle film grain
+- Fraunces (display) + Outfit (UI) typography
+- Mic processing intentionally disables echo cancellation / noise suppression so true ambient character is preserved
 
 ## License
 
